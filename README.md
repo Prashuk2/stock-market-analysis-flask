@@ -1,5 +1,6 @@
 # 📈 Stock Market Analysis Web App
 
+
 Flask-based web application for stock news, charts, and portfolio tracking.
 
 ## Tech Stack
@@ -12,3 +13,4 @@ Flask-based web application for stock news, charts, and portfolio tracking.
 ```bash
 pip install flask
 python app.py
+Project maintained by Prashuk Jain
