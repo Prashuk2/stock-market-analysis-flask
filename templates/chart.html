@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}{{ stock }} Analysis{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 40px;">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <div>
+            <h2 style="font-size: 2rem; margin: 0;">📈 {{ stock }}</h2>
+            <p style="color: var(--text-muted); margin: 0;">Monthly Performance & Exit Analysis</p>
+        </div>
+        <a href="/portfolio" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">← Back to Portfolio</a>
+    </div>
+
+    {% if not market_dates %}
+        <div class="card" style="text-align: center; padding: 40px;">
+            <p style="color: var(--negative);">Market data is currently unavailable for this stock.</p>
+        </div>
+    {% else %}
+        <div class="card" style="padding: 24px; background: var(--card);">
+            <div style="height: 500px; position: relative;">
+                <canvas id="priceChart"></canvas>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const canvas = document.getElementById('priceChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    // Helper to get actual theme colors from CSS variables
+    const getThemeColors = () => {
+        const isDark = document.documentElement.classList.contains("dark");
+        return {
+            grid: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)',
+            text: isDark ? '#9ca3af' : '#4b5563',
+            line: '#22d3ee', // Cyan neon
+            accent: '#ef4444', // Red for exits
+            areaStart: isDark ? 'rgba(34, 211, 238, 0.2)' : 'rgba(34, 211, 238, 0.1)',
+            areaEnd: 'rgba(34, 211, 238, 0)'
+        };
+    };
+
+    let colors = getThemeColors();
+
+    // Create a beautiful fade-out gradient
+    const createGradient = (c) => {
+        const g = ctx.createLinearGradient(0, 0, 0, 450);
+        g.addColorStop(0, c.areaStart);
+        g.addColorStop(1, c.areaEnd);
+        return g;
+    };
+
+    const chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: {{ market_dates | safe }},
+            datasets: [
+                {
+                    label: 'Market Price (₹)',
+                    data: {{ market_prices | safe }},
+                    borderColor: colors.line,
+                    backgroundColor: createGradient(colors),
+                    fill: true,
+                    tension: 0.4, // Smoother curves
+                    borderWidth: 3,
+                    pointRadius: 0,
+                    pointHoverRadius: 6,
+                    pointHoverBackgroundColor: colors.line,
+                    pointHoverBorderColor: '#fff',
+                    pointHoverBorderWidth: 2
+                },
+                {
+                    label: 'Exit Points',
+                    type: 'scatter',
+                    data: {{ sell_points | safe }},
+                    backgroundColor: colors.accent,
+                    borderColor: '#fff',
+                    borderWidth: 2,
+                    pointRadius: 8,
+                    pointHoverRadius: 10,
+                    showLine: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    align: 'end',
+                    labels: {
+                        color: colors.text,
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        padding: 20,
+                        font: { family: 'Inter', size: 12, weight: '600' }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(17, 24, 39, 0.9)',
+                    titleColor: '#fff',
+                    bodyColor: '#fff',
+                    padding: 12,
+                    cornerRadius: 10,
+                    displayColors: false,
+                    callbacks: {
+                        label: function(ctx) {
+                            let label = ctx.dataset.label || '';
+                            if (label === 'Exit Points') {
+                                return `🚨 Sold at ₹${ctx.parsed.y}`;
+                            }
+                            return `Price: ₹${ctx.parsed.y}`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { color: colors.text, font: { size: 11 } }
+                },
+                y: {
+                    grid: { color: colors.grid, drawBorder: false },
+                    ticks: { 
+                        color: colors.text, 
+                        font: { size: 11 },
+                        callback: (value) => '₹' + value 
+                    }
+                }
+            }
+        }
+    });
+
+    // Watch for Theme Changes
+    const observer = new MutationObserver(() => {
+        const c = getThemeColors();
+        chart.options.scales.x.ticks.color = c.text;
+        chart.options.scales.y.ticks.color = c.text;
+        chart.options.scales.y.grid.color = c.grid;
+        chart.options.plugins.legend.labels.color = c.text;
+        chart.data.datasets[0].backgroundColor = createGradient(c);
+        chart.update();
+    });
+
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+});
+</script>
+{% endblock %}

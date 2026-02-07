@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Your Portfolio{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 40px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px;">
+        <div>
+            <h2 style="font-size: 2rem;">Market Portfolio</h2>
+            <p style="color: var(--text-muted)">Tracking {{ portfolio|length }} active positions</p>
+        </div>
+    </div>
+
+    {% if portfolio|length == 0 %}
+        <div class="card" style="text-align: center; padding: 60px;">
+            <p>Your portfolio is empty. Add your first stock on the Dashboard.</p>
+        </div>
+    {% else %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stock</th>
+                        <th>Qty</th>
+                        <th>Avg Price</th>
+                        <th>Current</th>
+                        <th>Gain/Loss</th>
+                        <th>Tools</th>
+                        <th>AI Verdict</th>
+                        <th style="text-align: right;">Action</th> </tr>
+                </thead>
+                <tbody>
+                    {% for p in portfolio %}
+                    <tr>
+                        <td><strong>{{ p.stock_name }}</strong></td>
+                        <td>{{ p.quantity }}</td>
+                        <td>₹{{ "%.2f"|format(p.avg_price) }}</td>
+                        <td>₹{{ "%.2f"|format(p.current_price or 0) }}</td>
+                        <td class="{% if p.percent_change >= 0 %}positive{% else %}negative{% endif %}">
+                            {{ p.percent_change }}%
+                        </td>
+                        <td>
+                            <a href="/news/{{ p.stock_name }}" title="News" style="margin-right: 15px; text-decoration: none; font-size: 1.1rem;">📰</a>
+                            <a href="/chart/{{ p.stock_name }}" title="Chart" style="text-decoration: none; font-size: 1.1rem;">📈</a>
+                        </td>
+                        <td>
+                            <span class="verdict {{ p.verdict }}">{{ p.verdict }}</span>
+                        </td>
+                        <td style="text-align: right;">
+                            <form method="post" action="/delete/{{ p.id }}" 
+                                  onsubmit="return confirm('Are you sure you want to remove {{ p.stock_name }}?');"
+                                  style="display: inline;">
+                                <button type="submit" class="delete-btn" title="Delete Stock">
+                                    🗑️
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    /* Sleek Delete Button Styling */
+    .delete-btn {
+        background: transparent;
+        border: 1px solid var(--card-border);
+        color: var(--text-muted);
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-size: 0.9rem;
+    }
+
+    .delete-btn:hover {
+        background: rgba(239, 68, 68, 0.1); /* Soft red glow */
+        border-color: var(--negative);
+        color: var(--negative);
+        transform: scale(1.1);
+    }
+
+    /* Keep Gains/Losses looking sharp */
+    .positive { color: var(--positive); font-weight: 700; }
+    .negative { color: var(--negative); font-weight: 700; }
+</style>
+{% endblock %}

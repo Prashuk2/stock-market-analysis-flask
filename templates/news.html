@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}News - {{ stock }}{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 40px;">
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; border-bottom: 1px solid var(--card-border); padding-bottom: 20px;">
+        <div>
+            <h2 style="font-size: 2rem; margin: 0;">📰 {{ stock }} <span style="color: var(--primary); font-size: 1rem; font-weight: 400; margin-left: 10px;">Market Intelligence</span></h2>
+            <p style="color: var(--text-muted); margin-top: 5px;">Real-time updates and regulatory filings</p>
+        </div>
+        <a href="/portfolio" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem; background: transparent; border: 1px solid var(--primary); color: var(--primary);">
+            ← Back to Portfolio
+        </a>
+    </div>
+
+    {% if articles %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px;">
+            {% for a in articles %}
+            <article class="card news-card-enhanced" style="display: flex; flex-direction: column; justify-content: space-between; padding: 25px;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                        <span style="background: var(--primary-glow); color: var(--primary); padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">
+                            {{ a.source }}
+                        </span>
+                        <span style="color: var(--text-muted); font-size: 0.75rem;">Recent</span>
+                    </div>
+                    
+                    <h3 style="font-size: 1.15rem; line-height: 1.4; margin-bottom: 20px;">
+                        <a href="{{ a.url }}" target="_blank" style="color: var(--text); text-decoration: none; transition: var(--transition);">
+                            {{ a.title }}
+                        </a>
+                    </h3>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--card-border); pt: 15px; margin-top: 10px; padding-top: 15px;">
+                    <span style="font-size: 0.8rem; color: var(--positive); font-weight: 600;">
+                        ● Market Impact
+                    </span>
+                    <a href="{{ a.url }}" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: 700; font-size: 0.85rem;">
+                        Full Report ↗
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card" style="text-align: center; padding: 80px 20px;">
+            <div style="font-size: 3rem; margin-bottom: 20px;">🔍</div>
+            <h3 style="margin-bottom: 10px;">No recent headlines for {{ stock }}</h3>
+            <p style="color: var(--text-muted);">We couldn't find any news articles in the last 48 hours. Check back during market hours.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+<style>
+    /* Hover effect for the new cards */
+    .news-card-enhanced:hover h3 a {
+        color: var(--primary);
+    }
+    
+    .news-card-enhanced {
+        transition: var(--transition);
+        border: 1px solid var(--card-border);
+    }
+
+    .news-card-enhanced:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        border-color: var(--primary);
+    }
+
+    @media (max-width: 600px) {
+        div[style*="grid-template-columns"] {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+{% endblock %}

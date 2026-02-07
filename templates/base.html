@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AlphaTracker – Intelligent exit tracking for NSE stocks.">
+
+    <title>{% block title %}AlphaTracker{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script>
+        (function () {
+            try {
+                const theme = localStorage.getItem("theme") || "dark";
+                if (theme === "dark") {
+                    document.documentElement.classList.add("dark");
+                } else {
+                    document.documentElement.classList.remove("dark");
+                }
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body class="{{ body_class }}">
+
+<nav class="navbar">
+    <div class="nav-left">
+        <span class="logo">📈 AlphaTracker</span>
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Dashboard</a>
+        <a href="/portfolio" class="{% if request.path.startswith('/portfolio') %}active{% endif %}">Portfolio</a>
+        <a href="/learn" class="{% if request.path == '/learn' %}active{% endif %}">Learn</a>
+    </div>
+</nav>
+
+<main style="min-height: 80vh;">
+    {% block content %}{% endblock %}
+</main>
+
+<footer style="margin-top: 80px; padding: 60px 20px; border-top: 1px solid var(--card-border); background: rgba(3, 7, 18, 0.4);">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px;">
+        
+        <div>
+            <span class="logo" style="display: block; margin-bottom: 15px;">📈 AlphaTracker</span>
+            <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;">
+                Helping retail traders master the exit since 2024. Data-driven insights for smarter portfolio management.
+            </p>
+        </div>
+
+        <div>
+            <h4 style="margin-bottom: 20px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Links</h4>
+            <ul style="list-style: none; padding: 0; font-size: 0.85rem; line-height: 2;">
+                <li><a href="/" style="color: var(--text-muted); text-decoration: none;">Dashboard</a></li>
+                <li><a href="/portfolio" style="color: var(--text-muted); text-decoration: none;">Portfolio</a></li>
+                <li><a href="/learn" style="color: var(--text-muted); text-decoration: none;">Academy</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 style="margin-bottom: 20px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Connect</h4>
+            <div style="display: flex; gap: 15px; font-size: 1.2rem;">
+                <a href="https://www.instagram.com/prashuktemp/" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" title="Follow us on Instagram">
+                    📸
+                </a>
+                
+            </div>
+        </div>
+
+        <div style="grid-column: span 1;">
+            <h4 style="margin-bottom: 20px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--negative);">Disclaimer</h4>
+            <p style="color: var(--text-muted); font-size: 0.75rem; line-height: 1.5;">
+                Trading stocks involves significant risk. AlphaTracker provides tools for informational purposes only. Past performance is not indicative of future results. Consult a certified advisor before making investment decisions.
+            </p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--card-border); color: var(--text-muted); font-size: 0.75rem;">
+        &copy; 2026 AlphaTracker. Built with precision.
+    </div>
+</footer>
+
+
+
+</body>
+</html>

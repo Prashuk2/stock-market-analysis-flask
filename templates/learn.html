@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Learn - AlphaTracker Academy{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 40px;">
+
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 10px;">
+            AlphaTracker <span style="color: var(--primary);">Academy</span>
+        </h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+            Master the art of the exit. Learn how our AI calculates re-entry points and how to protect your capital.
+        </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+        
+        <div class="card learn-card">
+            <div class="icon-circle">🧠</div>
+            <h3>How AI Verdicts Work</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                Our engine analyzes RSI, MACD, and Volume profiles to determine if a stock is overbought or ready for a rebound.
+            </p>
+            <ul class="learn-list">
+                <li><span>✅</span> Understanding Confidence Scores</li>
+                <li><span>✅</span> Re-entry vs. Avoid signals</li>
+            </ul>
+        </div>
+
+        <div class="card learn-card">
+            <div class="icon-circle">📉</div>
+            <h3>Exit Strategies 101</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                Stop losing your gains to "hope." Learn about Trailing Stop Losses and Fibonacci extensions.
+            </p>
+            <ul class="learn-list">
+                <li><span>✅</span> Scaling out of positions</li>
+                <li><span>✅</span> Setting realistic profit targets</li>
+            </ul>
+        </div>
+
+        <div class="card learn-card">
+            <div class="icon-circle">🛡️</div>
+            <h3>Risk Management</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                The most important rule in trading is staying in the game. Learn position sizing and portfolio balance.
+            </p>
+            <ul class="learn-list">
+                <li><span>✅</span> The 2% Rule explained</li>
+                <li><span>✅</span> Diversification vs. Concentration</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="card" style="margin-top: 40px; padding: 40px;">
+        <h2 style="margin-bottom: 30px;">Quick FAQ</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+            <div>
+                <h4 style="color: var(--primary); margin-bottom: 10px;">Why did I get an "AVOID" verdict?</h4>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    "AVOID" usually triggers when a stock is in a clear downtrend with no support levels nearby. It’s better to keep your cash than catch a falling knife.
+                </p>
+            </div>
+            <div>
+                <h4 style="color: var(--primary); margin-bottom: 10px;">What is a "Confidence" score?</h4>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    It’s the mathematical probability based on historical data patterns. Anything above 80% is considered a high-conviction signal.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .learn-card {
+        transition: var(--transition);
+        border: 1px solid var(--card-border);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .learn-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary);
+        box-shadow: 0 15px 30px rgba(34, 211, 238, 0.1);
+    }
+
+    .icon-circle {
+        width: 50px;
+        height: 50px;
+        background: var(--primary-glow);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .learn-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .learn-list li {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .learn-list li span {
+        color: var(--positive);
+    }
+</style>
+{% endblock %}
